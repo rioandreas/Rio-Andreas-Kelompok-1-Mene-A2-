@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rio Andreas — Portofolio Proyek PKN (Kelompok 1 • NKRI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #0B0909;
+      --bg-surface: rgba(18, 14, 14, 0.90);
+      --bg-card: rgba(23, 18, 18, 0.94);
+      --bg-card-hover: rgba(33, 23, 23, 0.97);
+      --merah-utama: #B91C1C;
+      --merah-cerah: #EF4444;
+      --emas-garuda: #FBBF24;
+      --putih-suci: #F8FAFC;
+      --teks-sekunder: #E2E8F0;
+      --teks-redup: #94A3B8;
+      --border-subtle: rgba(248, 250, 252, 0.14);
+      --border-merah: rgba(239, 68, 68, 0.45);
+      --border-emas: rgba(251, 191, 36, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--putih-suci);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.68;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* FIXED SUBTLE MERAH-PUTIH-EMAS GEOMETRIC BACKGROUND (NO DISTRACTING SILHOUETTES) */
+    .nkri-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #0B0909;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(185, 28, 28, 0.24), transparent 56%),
+        radial-gradient(circle at 12% 78%, rgba(220, 38, 38, 0.11), transparent 44%),
+        radial-gradient(circle at 88% 72%, rgba(251, 191, 36, 0.08), transparent 45%),
+        linear-gradient(180deg, rgba(16, 11, 11, 0.95) 0%, rgba(11, 9, 9, 0.98) 100%);
+    }
+
+    .nkri-bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, rgba(248, 250, 252, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(248, 250, 252, 0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    /* MERAH PUTIH TOP RIBBON */
+    .merah-putih-bar {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #DC2626 0%, #DC2626 50%, #F8FAFC 50%, #F8FAFC 100%);
+    }
+
+    /* STICKY TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 10, 10, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      background: rgba(185, 28, 28, 0.22);
+      border: 1px solid var(--border-merah);
+      color: var(--putih-suci);
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .menu-btn:hover {
+      background: var(--merah-utama);
+      border-color: var(--putih-suci);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--putih-suci);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flag-badge {
+      display: inline-flex;
+      flex-direction: column;
+      width: 18px;
+      height: 12px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.45);
+      flex-shrink: 0;
+    }
+    .flag-badge span:first-child {
+      height: 50%;
+      background: #DC2626;
+    }
+    .flag-badge span:last-child {
+      height: 50%;
+      background: #FFFFFF;
+    }
+
+    .quick-jump {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .quick-jump a {
+      color: var(--teks-sekunder);
+      text-decoration: none;
+      padding: 6px 9px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .quick-jump a:hover {
+      color: var(--putih-suci);
+      border-color: var(--border-merah);
+      background: rgba(185, 28, 28, 0.22);
+    }
+
+    .drawer-menu {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px 14px;
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .drawer-menu.open {
+      display: flex;
+    }
+
+    .drawer-menu a {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teks-sekunder);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .drawer-menu a:hover {
+      color: var(--emas-garuda);
+      border-color: var(--border-emas);
+    }
+
+    /* CLEAN HERO HEADER */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 22px 28px;
+      border-bottom: 1px solid var(--border-merah);
+      background: linear-gradient(180deg, rgba(127, 29, 29, 0.30) 0%, rgba(15, 12, 12, 0.72) 100%);
+      text-align: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(185, 28, 28, 0.42);
+      border: 1px solid var(--border-emas);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--emas-garuda);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.15rem, 6vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--putih-suci);
+      line-height: 1.1;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-sub {
+      margin: 10px auto 0;
+      max-width: 640px;
+      font-size: 13.5px;
+      color: var(--teks-sekunder);
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 34px 20px 64px;
+    }
+
+    /* INTRO STATEMENT */
+    .intro-statement {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.25rem, 3.4vw, 1.65rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--putih-suci);
+      margin-bottom: 20px;
+    }
+
+    .identity-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      color: var(--teks-sekunder);
+      margin-bottom: 34px;
+    }
+
+    .identity-strip strong {
+      color: var(--emas-garuda);
+    }
+
+    /* MAIN PROJECT ITEMS */
+    .project-card {
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-merah);
+      background: var(--bg-card-hover);
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #DC2626 0%, #DC2626 50%, #F8FAFC 50%, #F8FAFC 100%);
+    }
+
+    .item-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emas-garuda);
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-size: clamp(1.08rem, 2.8vw, 1.32rem);
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      color: var(--putih-suci);
+    }
+
+    .item-date {
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--teks-redup);
+    }
+
+    .item-desc {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--teks-sekunder);
+      line-height: 1.74;
+    }
+
+    .item-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 5px;
+      border: 1px solid var(--border-emas);
+      background: var(--merah-utama);
+      color: var(--putih-suci);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #991B1B;
+      border-color: var(--putih-suci);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--putih-suci);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--putih-suci);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-outline.active {
+      border-color: var(--emas-garuda);
+      color: var(--emas-garuda);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    /* EXPANDABLE PREVIEW / RINGKASAN PANEL */
+    .preview-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 8px;
+      background: rgba(11, 10, 10, 0.88);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .preview-panel.open {
+      display: block;
+    }
+
+    .preview-panel h4 {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emas-garuda);
+      margin-bottom: 10px;
+    }
+
+    .preview-panel p {
+      font-size: 13.5px;
+      color: var(--teks-sekunder);
+      line-height: 1.72;
+      margin-bottom: 10px;
+    }
+
+    .preview-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .video-embed-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #000;
+      margin-top: 8px;
+    }
+
+    .video-embed-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .slide-box {
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: rgba(28, 23, 23, 0.9);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .slide-box strong {
+      display: block;
+      font-size: 12px;
+      color: var(--emas-garuda);
+      margin-bottom: 4px;
+    }
+
+    .slide-box span {
+      font-size: 12.5px;
+      color: var(--teks-sekunder);
+      line-height: 1.5;
+      display: block;
+    }
+
+    /* 5 MATERI REFLEKSI PEMBELAJARAN */
+    .materi-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .materi-item {
+      padding: 16px 18px;
+      border-radius: 8px;
+      background: rgba(12, 10, 10, 0.82);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .materi-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--emas-garuda);
+      background: rgba(185, 28, 28, 0.32);
+      border: 1px solid var(--border-emas);
+      padding: 2px 9px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .materi-judul {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--putih-suci);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .materi-sub {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emas-garuda);
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    .materi-item p {
+      font-size: 13.5px;
+      color: var(--teks-sekunder);
+      line-height: 1.68;
+      margin-bottom: 8px;
+    }
+
+    .materi-refleksi-box {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--emas-garuda);
+      border-radius: 6px;
+      background: rgba(28, 22, 22, 0.9);
+    }
+
+    .materi-refleksi-box p {
+      color: var(--putih-suci);
+      margin-bottom: 0;
+    }
+
+    /* BOTTOM HOME BUTTON */
+    .bottom-nav {
+      margin-top: 34px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-home {
+      padding: 11px 28px;
+      border-radius: 5px;
+      border: 1px solid var(--border-emas);
+      background: rgba(185, 28, 28, 0.24);
+      color: var(--putih-suci);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-home:hover {
+      background: var(--merah-utama);
+      border-color: var(--putih-suci);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--teks-redup);
+    }
+
+    @media (max-width: 600px) {
+      .quick-jump {
+        display: none;
+      }
+      .slide-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- FIXED SUBTLE MERAH-PUTIH-EMAS BACKGROUND -->
+  <div class="nkri-bg-layer"></div>
+  <div class="nkri-bg-overlay"></div>
+
+  <!-- MERAH PUTIH RIBBON -->
+  <div class="merah-putih-bar"></div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button class="menu-btn" onclick="toggleDrawer()" aria-label="Buka Menu" title="Menu Proyek PKN">
+          &#9776;
+        </button>
+        <a href="#top" class="brand-title">
+          <span class="flag-badge" aria-hidden="true"><span></span><span></span></span>
+          <span>Rio Andreas &mdash; Proyek PKN</span>
+        </a>
+      </div>
+      <nav class="quick-jump" aria-label="Navigasi Proyek PKN">
+        <a href="#laporan-akhir">1. Laporan Akhir</a>
+        <a href="#video-wawancara">2. Video Wawancara</a>
+        <a href="#presentasi-canva">3. Presentasi</a>
+        <a href="#refleksi-pembelajaran">4. Refleksi Pembelajaran</a>
+      </nav>
+    </div>
+
+    <div id="drawer-menu" class="drawer-menu">
+      <a href="#laporan-akhir" onclick="closeDrawer()">01. Laporan Akhir Proyek Riset</a>
+      <a href="#video-wawancara" onclick="closeDrawer()">02. Video Wawancara (YouTube)</a>
+      <a href="#presentasi-canva" onclick="closeDrawer()">03. Presentasi Kelompok (Krem &amp; Biru)</a>
+      <a href="#refleksi-pembelajaran" onclick="closeDrawer()">04. Refleksi Pembelajaran (5 Materi)</a>
+    </div>
+  </header>
+
+  <!-- HERO HEADER -->
+  <section class="hero-banner" aria-label="Header Proyek PKN NKRI">
+    <div class="hero-kicker">Pendidikan Kewarganegaraan &bull; Kelompok 1</div>
+    <h1 class="hero-title">Project PKN</h1>
+    <p class="hero-sub">
+      Halaman ini menunjukkan karya proyek riset dan refleksi pembelajaran mata kuliah Pendidikan Kewarganegaraan yang dibuat secara berkelompok
+    </p>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <p class="intro-statement">
+      Halaman ini menunjukkan karya proyek yang dibuat oleh saya dan Kelompok 1 pada mata kuliah Pendidikan Kewarganegaraan
+    </p>
+
+    <div class="identity-strip">
+      <span><strong>Nama:</strong> Rio Andreas</span>
+      <span><strong>NIM:</strong> 20266122031</span>
+      <span><strong>Prodi:</strong> Manajemen (Universitas Matana)</span>
+      <span><strong>Dosen:</strong> Dr. Susy Tan, S.H., M.H., M.Th.</span>
+    </div>
+
+    <!-- PILIHAN 1: LAPORAN AKHIR -->
+    <article id="laporan-akhir" class="project-card">
+      <div class="item-kicker">01 &bull; Laporan Akhir Proyek Riset</div>
+      <h2 class="item-title">
+        Dampak Kehadiran Ojek Online Pascapandemi COVID-19 terhadap Pendapatan dan Kesejahteraan Ojek Pangkalan (Studi Kasus di Daerah Islamic Village, Tangerang)
+      </h2>
+      <div class="item-date">2026 &bull; Kelompok 1 PKN &bull; File PDF Google Drive</div>
+      <p class="item-desc">
+        Laporan akhir proyek riset ini disusun oleh Kelompok 1 (Angelina Novianty, Christian Joenathan Ganendra, Indira Putri Mufida, M. Raditya Hidayat, Rio Andreas, dan Sarah Ceryl Yolanda S) untuk mengkaji pengalaman langsung Bapak Amsari (51 tahun), pengemudi ojek pangkalan di kawasan Islamic Village, Tangerang. Kajian ini menghubungkan temuan wawancara dengan hak atas pekerjaan dan penghidupan yang layak (Pasal 27 ayat 2 &amp; Pasal 28D ayat 2 UUD NRI 1945), nilai keadilan sosial Pancasila, serta pendekatan kapabilitas kesejahteraan.
+      </p>
+      <div class="item-actions">
+        <a
+          href="https://drive.google.com/file/d/1jahtlu-RrdazDsuiMlEb1vDUEq5NLjHF/view?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Lihat Laporan Akhir
+        </a>
+        <button class="btn-outline" id="btn-lap" onclick="togglePanel('panel-lap', 'btn-lap')">
+          Ringkasan Laporan
+        </button>
+      </div>
+      <div id="panel-lap" class="preview-panel">
+        <h4>Inti Pembahasan Laporan Akhir</h4>
+        <p>
+          <strong>Fokus &amp; Metode:</strong> Penelitian kualitatif deskriptif melalui wawancara langsung dengan Bapak Amsari di Islamic Village, Tangerang, dilengkapi studi pustaka UUD NRI 1945 dan regulasi ketenagakerjaan.
+        </p>
+        <p>
+          <strong>Temuan Utama:</strong> Pendapatan harian narasumber dari ojek mengalami penurunan dari kisaran Rp300.000 menjadi sekitar Rp50.000&ndash;Rp100.000 per hari. Keputusan bertahan di pangkalan bukan karena kendala teknologi/aplikasi, melainkan faktor usia (51 tahun), keterbatasan tenaga untuk perjalanan jauh, ritme kerja yang lebih santai, serta keberadaan warung kecil di rumah sebagai penopang ekonomi.
+        </p>
+        <p>
+          <strong>Relevansi PKN:</strong> Menunjukkan pentingnya pemenuhan hak atas pekerjaan dan penghidupan yang layak (Pasal 27 ayat 2 UUD NRI 1945), kesetaraan kesempatan nyata bagi pekerja informal lanjut usia, serta keadilan sosial sesuai Sila ke-2 dan Sila ke-5 Pancasila.
+        </p>
+      </div>
+    </article>
+
+    <!-- PILIHAN 2: VIDEO WAWANCARA -->
+    <article id="video-wawancara" class="project-card">
+      <div class="item-kicker">02 &bull; Dokumentasi Video Wawancara</div>
+      <h2 class="item-title">
+        Wawancara Langsung bersama Bapak Amsari (Pengemudi Ojek Pangkalan Islamic Village)
+      </h2>
+      <div class="item-date">2026 &bull; Durasi 06:56 Menit &bull; YouTube Kelompok 1</div>
+      <p class="item-desc">
+        Dokumentasi video wawancara lapangan bersama Bapak Amsari mengenai perjalanan kariernya dari pegawai pabrik hingga menjadi pengemudi ojek pangkalan di Islamic Village, perubahan penghasilan pascapandemi, alasan menolak tawaran bergabung dengan ojek online, serta pandangannya terhadap kondisi ekonomi dan pekerja sektor informal.
+      </p>
+      <div class="item-actions">
+        <a
+          href="https://youtu.be/jbklW1SyZ8Y?si=nmWPAbHodHZqbJyc"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Lihat Video Wawancara
+        </a>
+        <button class="btn-outline" id="btn-vid" onclick="togglePanel('panel-vid', 'btn-vid')">
+          Putar di Halaman Ini
+        </button>
+      </div>
+      <div id="panel-vid" class="preview-panel">
+        <h4>Pemutar Video Wawancara Kelompok 1</h4>
+        <div class="video-embed-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/jbklW1SyZ8Y"
+            title="Video Wawancara Proyek PKN Kelompok 1"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </article>
+
+    <!-- PILIHAN 3: PRESENTASI CANVA (KREM DAN BIRU) -->
+    <article id="presentasi-canva" class="project-card">
+      <div class="item-kicker">03 &bull; Materi Presentasi Kelompok (Krem &amp; Biru)</div>
+      <h2 class="item-title">
+        Alasan Ojek Pangkalan Bertahan di Tengah Perkembangan Ojek Online: Mereka Hadir di Keseharian Kita
+      </h2>
+      <div class="item-date">2026 &bull; Presentasi Kelompok 1 &bull; File PDF Google Drive</div>
+      <p class="item-desc">
+        Salindia presentasi kelompok bertema ilustrasi krem dan biru yang merangkum profil singkat serta perbandingan penghasilan narasumber, tiga alasan utama bertahan di pangkalan, persepsi terhadap ojek online, kendala lapangan, hingga analisis hak kesempatan pekerjaan setara berdasarkan Pancasila dan UUD 1945.
+      </p>
+      <div class="item-actions">
+        <a
+          href="https://drive.google.com/file/d/11psA0LaRGK5-ctR90EkpZYjTt-u7_wAS/view?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Lihat Presentasi
+        </a>
+        <button class="btn-outline" id="btn-ppt" onclick="togglePanel('panel-ppt', 'btn-ppt')">
+          Ringkasan Slide
+        </button>
+      </div>
+      <div id="panel-ppt" class="preview-panel">
+        <h4>Struktur Materi Presentasi Kelompok 1</h4>
+        <div class="slide-grid">
+          <div class="slide-box">
+            <strong>01. Profil &amp; Penghasilan Narasumber</strong>
+            <span>Bapak Amsari (51 tahun), mantan pegawai swasta di Islamic Village. Penghasilan ojek berubah dari &plusmn;Rp300.000/hari menjadi &plusmn;Rp50.000&ndash;Rp100.000/hari.</span>
+          </div>
+          <div class="slide-box">
+            <strong>02. Alasan Bertahan di Pangkalan</strong>
+            <span>Faktor usia dan keterbatasan tenaga jarak jauh, ritme kerja pangkalan yang santai, serta usaha warung kecil di rumah sebagai penopang tambahan.</span>
+          </div>
+          <div class="slide-box">
+            <strong>03. Pandangan terhadap Ojek Online</strong>
+            <span>Pernah ditawari bergabung oleh teman tetapi memilih bertahan; bukan kendala aplikasi atau internet, melainkan pertimbangan fisik dan jarak tempuh.</span>
+          </div>
+          <div class="slide-box">
+            <strong>04. Analisis PKN &amp; Kesimpulan</strong>
+            <span>Kajian Pasal 27 ayat (2) UUD 1945 dan Sila ke-2 &amp; ke-5 Pancasila mengenai kesempatan kerja setara serta penghargaan bagi pekerja sektor informal.</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PILIHAN 4: REFLEKSI PEMBELAJARAN (5 MATERI) -->
+    <article id="refleksi-pembelajaran" class="project-card">
+      <div class="item-kicker">04 &bull; Refleksi Pembelajaran (5 Materi)</div>
+      <h2 class="item-title">
+        Refleksi Pembelajaran Pendidikan Kewarganegaraan (5 Materi)
+      </h2>
+      <div class="item-date">2026 &bull; Rio Andreas (20266122031) &bull; Manajemen &bull; Universitas Matana</div>
+      <p class="item-desc">
+        Rangkuman materi kuliah dan catatan refleksi pribadi dari 5 topik Pendidikan Kewarganegaraan (MUB1102) yang disusun ulang dengan bahasa sendiri berdasarkan bahan perkuliahan dan studi kasus nyata.
+      </p>
+      <div class="item-actions">
+        <button class="btn-outline active" id="btn-ref" onclick="togglePanel('panel-ref', 'btn-ref')">
+          Tampilkan / Sembunyikan 5 Materi
+        </button>
+      </div>
+
+      <div id="panel-ref" class="preview-panel open">
+        <div class="materi-list">
+
+          <!-- MATERI 01 -->
+          <div class="materi-item">
+            <span class="materi-badge">Materi 01</span>
+            <div class="materi-judul">1. Konsep, Tujuan, dan Fungsi Pendidikan Kewarganegaraan; Pengertian dan Unsur-Unsur Negara</div>
+            <div class="materi-sub">RINGKASAN MATERI</div>
+            <p>
+              Perkuliahan awal menekankan bahwa PKn di perguruan tinggi bukan sekadar hafalan, melainkan pembinaan karakter agar mahasiswa menjadi <em>smart and good citizen</em> (cerdas berpikir dan baik bersikap), selaras dengan UU No. 12/2006, UU No. 20/2003, UU No. 12/2012, dan UU Pertahanan Negara. Pada aspek kenegaraan dibahas pandangan para pemikir (seperti Aristoteles, Hobbes, Locke, Rousseau, Marx, Weber, Laski, dan Budiardjo), unsur konstitutif (rakyat, wilayah, pemerintahan berdaulat) menurut Jellinek serta unsur deklaratif (pengakuan/kapasitas hubungan internasional) menurut Konvensi Montevideo 1933, lalu diuji lewat isu <em>statelessness</em>, pengungsi Rohingya di Aceh dan Malaysia, serta pelajaran sejarah Indonesia (PP 10/1959, eks-KNIL Maluku di Belanda, dan eksil 1965).
+            </p>
+            <div class="materi-sub">REFLEKSI PRIBADI</div>
+            <div class="materi-refleksi-box">
+              <p>
+                Jujur awalnya saya mengira materi PKn bakal mirip pelajaran sekolah dulu, tapi diskusi kasus Rohingya dan sejarah Indonesia sendiri bikin sudut pandang saya berubah karena menyangkut nasib manusia saat status kewarganegaraan bermasalah. Buat saya yang kuliah Manajemen, pelajaran ini mengingatkan bahwa keputusan atau aturan apa pun selalu punya dampak sosial, jadi penting untuk membaca fakta dulu, membedakan kekhawatiran wajar dari hoaks atau label merendahkan, dan bersikap lebih empatik.
+              </p>
+            </div>
+          </div>
+
+          <!-- MATERI 02 -->
+          <div class="materi-item">
+            <span class="materi-badge">Materi 02</span>
+            <div class="materi-judul">2. Teori-Teori Negara: Unsur, Sifat, Teori Pembentukan, dan Bentuk Negara</div>
+            <div class="materi-sub">RINGKASAN MATERI</div>
+            <p>
+              Pertemuan ini membedakan bangsa dan negara, mengulas sifat hakiki negara (memaksa, monopoli, mencakup semua), mengkaji unsur konstitutif serta pengakuan <em>de facto</em> dan <em>de jure</em> melalui contoh kemerdekaan Indonesia, Palestina, Timor Leste, dan Kosovo, lalu membahas lima teori terbentuknya negara (ketuhanan, kekuatan, kontrak sosial, organis, dan hukum alam). Selain itu dibahas bentuk negara (kesatuan vs. federasi), bentuk pemerintahan (monarki vs. republik), serta alasan Indonesia berpegang pada NKRI sesuai Pasal 1 ayat (1) UUD NRI 1945.
+            </p>
+            <div class="materi-sub">REFLEKSI PRIBADI</div>
+            <div class="materi-refleksi-box">
+              <p>
+                Membandingkan kasus seperti Timor Leste dan Kosovo bikin saya lebih paham bahwa urusan berdiri dan diakui sebuah negara itu kompleks, tidak hitam-putih. Dari sisi manajemen dan organisasi, konsep teori organis juga terasa dekat: sebuah sistem baru bisa jalan sehat kalau tiap bagian menjalankan perannya tanpa saling menjatuhkan, sementara kesepakatan bersama menjaga arah tetap menyatu.
+              </p>
+            </div>
+          </div>
+
+          <!-- MATERI 03 -->
+          <div class="materi-item">
+            <span class="materi-badge">Materi 03</span>
+            <div class="materi-judul">3. State &amp; Power: Konsep Kekuasaan dalam Kehidupan Bernegara</div>
+            <div class="materi-sub">RINGKASAN MATERI</div>
+            <p>
+              Materi ini membahas kekuasaan (<em>macht</em>) menurut Max Weber beserta ciri relasional, probabilitas, dan ketahanannya terhadap resistensi, termasuk monopoli penggunaan kekerasan yang sah oleh negara. Dibahas pula sumber kekuasaan (koersif, legitimasi, keahlian, imbalan, rujukan/karisma), tipologi otoritas Weber (tradisional seperti keistimewaan DIY, kharismatik, dan legal-rasional seperti kepala daerah hasil pilkada), risiko penyalahgunaan kekuasaan pada studi kasus Hitler dan konsolidasi era Soeharto, serta pembagian kekuasaan legislatif, eksekutif, dan yudikatif lengkap dengan mekanisme <em>checks and balances</em> (seperti pengujian UU Cipta Kerja oleh MK).
+            </p>
+            <div class="materi-sub">REFLEKSI PRIBADI</div>
+            <div class="materi-refleksi-box">
+              <p>
+                Hal paling menarik buat saya di pertemuan ini adalah melihat bahwa kekuasaan tidak selalu berupa paksaan keras, dan pergeseran kekuasaan yang pelan-pelan justru sering lebih sulit disadari. Dalam kerja kelompok maupun organisasi yang kelak saya geluti di bidang manajemen, saya jadi makin sadar bahwa wewenang harus jelas batasnya dan selalu ada ruang kontrol supaya keputusan tidak sepihak.
+              </p>
+            </div>
+          </div>
+
+          <!-- MATERI 04 -->
+          <div class="materi-item">
+            <span class="materi-badge">Materi 04</span>
+            <div class="materi-judul">4. Rule of Law (Negara Hukum): Nilai &amp; Norma Konstitusi, Perilaku Konstitusional, dan Penegakan Hukum yang Berkeadilan</div>
+            <div class="materi-sub">RINGKASAN MATERI</div>
+            <p>
+              Pembahasan mencakup arti dan fungsi konstitusi, empat perubahan UUD NRI 1945, perbedaan nilai dan norma, prinsip negara hukum (Pasal 1 ayat 3) serta paduan kedaulatan rakyat dan kedaulatan hukum. Dipelajari pula perbandingan <em>rule of law</em> (Dicey) dan <em>rechtsstaat</em> (Stahl), Pancasila sebagai sumber segala sumber hukum, hierarki peraturan (UU No. 12/2011 jo. UU No. 13/2022), pengujian aturan di MK dan MA, perilaku konstitusional (termasuk UU No. 9/1998 tentang penyampaian pendapat di muka umum), unsur keadilan-kemanfaatan-kepastian (Radbruch), lima faktor penegakan hukum (Soekanto), sistem hukum (Friedman), keadilan restoratif, serta ketimpangan kasus nyata seperti guru Supriyani, Ronald Tannur, Nenek Minah, dan Djoko Tjandra.
+            </p>
+            <div class="materi-sub">REFLEKSI PRIBADI</div>
+            <div class="materi-refleksi-box">
+              <p>
+                Membaca kontras antara kasus guru honorer Supriyani atau Nenek Minah dengan perkara yang melibatkan orang kuat bikin saya merasa keadilan hukum memang masih punya PR besar dalam praktik. Buat saya pribadi, sadar berkonstitusi itu dimulai dari hal kecil yang konsisten: menghargai aturan, tidak gampang ikut arus informasi mentah, dan berani bersikap adil saat diberi tanggung jawab.
+              </p>
+            </div>
+          </div>
+
+          <!-- MATERI 05 -->
+          <div class="materi-item">
+            <span class="materi-badge">Materi 05</span>
+            <div class="materi-judul">5. Multikulturalisme</div>
+            <div class="materi-sub">RINGKASAN MATERI</div>
+            <p>
+              Materi ini membedakan pluralitas (fakta keberagaman), pluralisme (sikap hidup berdampingan), dan multikulturalisme (kebijakan/cara pandang mengakui kesetaraan budaya), mengaitkan identitas primordial dengan identitas nasional, mengulas pemikiran Kymlicka dan Parekh, serta membandingkan pola pengelolaan keberagaman di Indonesia, Cina, dan Amerika Serikat. Diulas pula jaminan konstitusi (Pasal 18B ayat 2, Pasal 28I ayat 3, Pasal 32, Pasal 36A), UU No. 40/2008, serta studi kasus nyata: gugatan hutan adat Suku Awyu, perayaan Imlek, dinamika Jemaat Ahmadiyah, tertundanya RUU Masyarakat Adat, penghayat kepercayaan leluhur, konflik di Wamena (Mei 2026), dan perekat integrasi menurut Sunyoto Usman.
+            </p>
+            <div class="materi-sub">REFLEKSI PRIBADI</div>
+            <div class="materi-refleksi-box">
+              <p>
+                Topik ini terasa sangat dekat dengan keseharian di kampus dan proyek kelompok karena di tim pun latar belakang, kebiasaan, dan cara kerja orang bisa berbeda-beda. Dari kasus masyarakat adat sampai isu toleransi, saya belajar bahwa Bhinneka Tunggal Ika akan terasa kosong kalau tidak dibarengi kemauan mendengar, menghormati hak yang berbeda, dan tidak menyebarkan prasangka di media sosial.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </article>
+
+    <!-- BOTTOM HOME BUTTON -->
+    <div class="bottom-nav">
+      <a href="#top" class="btn-home">Home</a>
+    </div>
+
+    <div class="footer-note">
+      Portofolio Proyek Pendidikan Kewarganegaraan &bull; Rio Andreas (20266122031) &bull; Kelompok 1 Universitas Matana
+    </div>
+  </main>
+
+  <script>
+    function toggleDrawer() {
+      const drawer = document.getElementById('drawer-menu');
+      if (drawer) drawer.classList.toggle('open');
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById('drawer-menu');
+      if (drawer) drawer.classList.remove('open');
+    }
+
+    function togglePanel(panelId, btnId) {
+      const panel = document.getElementById(panelId);
+      const btn = document.getElementById(btnId);
+      if (!panel || !btn) return;
+      const isOpen = panel.classList.toggle('open');
+      btn.classList.toggle('active', isOpen);
+    }
+  </script>
+</body>
+</html>
